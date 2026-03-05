@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Plato;
 
 class PlatoSeeder extends Seeder
 {
@@ -12,6 +13,6 @@ class PlatoSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        Plato::factory()->count(300)->create();
     }
 }
