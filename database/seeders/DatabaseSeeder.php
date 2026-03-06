@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Categoria;
+use App\Models\Plato;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,16 +17,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        $this->call([
-            CategoriaSeeder::class,
-            PlatoSeeder::class
-        ]);
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        Categoria::factory(20)
+            ->has(Plato::factory(10))
+            ->create();
     }
+
 }

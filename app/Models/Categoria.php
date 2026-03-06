@@ -16,4 +16,9 @@ class Categoria extends Model
         'codigo',
         'estado'
     ];
+    // Agregar esta relación
+    public function platos()
+    {
+        return $this->hasMany(Plato::class, 'categoria_id');
+    }
 }

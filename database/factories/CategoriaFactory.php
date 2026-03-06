@@ -9,26 +9,27 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class CategoriaFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         return [
-            'nombre' => $this->faker->unique()->randomElement([
-                'Entradas',
-                'Platos Fuertes',
-                'Postres',
+            'nombre' => $this->faker->words(2, true),
+
+            'descripcion' => $this->faker->sentence(8),
+
+            'tipo_comida' => $this->faker->randomElement([
+                'Comida Rapida',
+                'Comida Tipica',
                 'Bebidas',
-                'Comida Rápida',
-                'Vegetariano',
-                'Parrilla',
-                'Mariscos'
+                'Postres',
+                'Vegetariano'
             ]),
 
-            'descripcion' => $this->faker->sentence()
+            'codigo' => strtoupper($this->faker->bothify('CAT###')),
+
+            'estado' => $this->faker->randomElement([
+                'Activo',
+                'Inactivo'
+            ]),
         ];
     }
 }

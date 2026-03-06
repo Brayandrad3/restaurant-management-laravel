@@ -10,42 +10,26 @@ use App\Models\Categoria;
  */
 class PlatoFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         return [
 
-            'nombre' => $this->faker->randomElement([
-                'Hamburguesa BBQ',
-                'Pizza Hawaiana',
-                'Patacón con carne',
-                'Arroz con pollo',
-                'Pasta carbonara',
-                'Ensalada César',
-                'Sushi roll',
-                'Tacos mexicanos',
-                'Pollo asado',
-                'Churrasco'
-            ]),
+            'nombre' => $this->faker->words(2, true),
 
-            'descripcion' => $this->faker->sentence(),
+            'descripcion' => $this->faker->sentence(10),
 
-            'precio' => $this->faker->numberBetween(12000, 50000),
+            'precio' => $this->faker->numberBetween(8000, 50000),
 
-            'calorias' => $this->faker->numberBetween(200, 1200),
+            'calorias' => $this->faker->numberBetween(200, 1500),
 
-            'tiempo_preparacion' => $this->faker->numberBetween(10, 40),
+            'tiempo_preparacion' => $this->faker->numberBetween(5, 45),
 
             'disponibilidad' => $this->faker->randomElement([
                 'Disponible',
                 'No Disponible'
             ]),
 
-            'categoria_id' => Categoria::inRandomOrder()->first()->id
+            'categoria_id' => Categoria::inRandomOrder()->first()->id ?? Categoria::factory(),
         ];
     }
 }
