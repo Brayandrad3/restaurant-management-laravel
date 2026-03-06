@@ -449,12 +449,12 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/">Inicio</a>
                     </li>
-                    <li class="nav-item">
+                    <!-- <li class="nav-item">
                         <a class="nav-link" href="/categorias">Categorías</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="/platos">Platos</a>
-                    </li>
+                    </li> -->
                 </ul>
             </div>
         </div>
