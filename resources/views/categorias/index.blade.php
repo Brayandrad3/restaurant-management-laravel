@@ -11,7 +11,11 @@
 <h1 class="mb-4" style="margin-top: 30px;"> Lista de Categorias </h1>
 <a href="/categorias/create" class="btn btn-success ">Nueva Categoria</a>
 
-<table class="table table-bordered table-striped table-secondary " style="margin-top: 20px;">
+<div class="search-container">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar categorías...">
+</div>
+
+<table class="table table-bordered table-striped table-secondary " style="margin-top: 20px;" id="tablaCategoras">
     <thead class="table-dark text-white">
         <tr>
             <th>Nombre</th>
@@ -41,5 +45,18 @@
         @endforeach
     </tbody>
 </table>
+
+<script>
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        const searchTerm = this.value.toLowerCase();
+        const tabla = document.getElementById('tablaCategoras');
+        const filas = tabla.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+        
+        Array.from(filas).forEach(fila => {
+            const texto = fila.textContent.toLowerCase();
+            fila.style.display = texto.includes(searchTerm) ? '' : 'none';
+        });
+    });
+</script>
 
 @endsection
